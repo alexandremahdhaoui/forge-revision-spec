@@ -186,9 +186,10 @@ components:
         publishes:
           type: boolean
           description: >-
-            True when a substage of this stage names an artifact engine. A
-            compute engine that renders one job per stage gives the secrets
-            of the workflow only to the jobs of such a stage.
+            True when a substage of this stage uses an artifact engine and
+            the workflow does not sign this stage. A compute engine that
+            renders one job per stage gives the secrets of the workflow only
+            to the jobs of such a stage.
         substages:
           type: array
           items:

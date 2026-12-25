@@ -38,7 +38,7 @@ type DeclaredStage struct {
 	DisplayName *string `json:"displayName,omitempty"`
 	Name        string  `json:"name"`
 
-	// Publishes True when a substage of this stage names an artifact engine. A compute engine that renders one job per stage gives the secrets of the workflow only to the jobs of such a stage.
+	// Publishes True when a substage of this stage uses an artifact engine and the workflow does not sign this stage. A compute engine that renders one job per stage gives the secrets of the workflow only to the jobs of such a stage.
 	Publishes *bool               `json:"publishes,omitempty"`
 	Substages *[]DeclaredSubstage `json:"substages,omitempty"`
 }
