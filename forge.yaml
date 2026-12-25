@@ -22,13 +22,19 @@ build:
     engine: forge://generic-builder
     spec:
       command: oapi-codegen
-      args: ["-config", "hack/oapi-types.yaml", "spec/revision.v1.yaml"]
+      args:
+        - "-config"
+        - "hack/oapi-types.yaml"
+        - "spec/revision.v1.yaml"
 
   - name: format-code
     src: .
     engine: forge://go-format
 
 test:
+  - name: lint-license
+    runner: forge://license-lint
+
   - name: lint
     runner: forge://go-lint
 
@@ -36,13 +42,15 @@ test:
     runner: forge://generic-test-runner
     spec:
       command: sh
-      args: ["hack/generated-check.sh"]
+      args:
+        - "hack/generated-check.sh"
 
   - name: vectors
     runner: forge://generic-test-runner
     spec:
       command: sh
-      args: ["hack/validate.sh"]
+      args:
+        - "hack/validate.sh"
 
 factory:
   module: github.com/alexandremahdhaoui/forge-revision-spec
