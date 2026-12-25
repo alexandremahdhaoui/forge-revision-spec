@@ -35,9 +35,12 @@ type DeclaredRepo struct {
 // DeclaredStage One stage of the pipeline, by name, with its substages.
 type DeclaredStage struct {
 	// DisplayName What to call this stage where a person reads it. Absent means the caller derives a title from the name, so a pipeline that says nothing still reads as words rather than as an identifier.
-	DisplayName *string             `json:"displayName,omitempty"`
-	Name        string              `json:"name"`
-	Substages   *[]DeclaredSubstage `json:"substages,omitempty"`
+	DisplayName *string `json:"displayName,omitempty"`
+	Name        string  `json:"name"`
+
+	// Publishes True when a substage of this stage names an artifact engine. A compute engine that renders one job per stage gives the secrets of the workflow only to the jobs of such a stage.
+	Publishes *bool               `json:"publishes,omitempty"`
+	Substages *[]DeclaredSubstage `json:"substages,omitempty"`
 }
 
 // DeclaredSubstage One substage of a stage, by name.
@@ -49,7 +52,7 @@ type DeclaredSubstage struct {
 	// Needs Substages of the same stage that must advance before this one runs, for a compute engine that renders one job per substage and has to wire the order between them. Absent means none.
 	Needs *[]string `json:"needs,omitempty"`
 
-	// Uses Substages of EARLIER stages, as <stage>/<substage>, whose built artifacts this one reads, for a compute engine that carries files between jobs and can then carry only these. Absent means everything every earlier stage built.
+	// Uses Substages of EARLIER stages, as <stage>/<substage>, whose built artifacts this one reads, for a compute engine that carries files between jobs and can then carry only these. Absent means none. The core names every substage of every earlier stage when the pipeline declares nothing.
 	Uses *[]string `json:"uses,omitempty"`
 }
 
