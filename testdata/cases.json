@@ -76,9 +76,10 @@
       {
         "case": "declare-nothing",
         "schema": "DeclareOutput",
-        "why": "an engine with no infrastructure returns an empty list, never null",
+        "why": "an engine with no infrastructure and no secret returns two empty lists, never null",
         "doc": {
-          "resources": []
+          "resources": [],
+          "secretNames": []
         }
       },
       {

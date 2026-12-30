@@ -25,6 +25,9 @@ type DeclareInput struct {
 // DeclareOutput What an engine needs to exist. An engine with no infrastructure returns an empty list.
 type DeclareOutput struct {
 	Resources []Resource `json:"resources"`
+
+	// SecretNames The environment variables from which this engine reads a secret, and the secrets that it declares. The core hands these names to each run of the pipeline, so that no output shows their values. An engine without a secret answers with an empty list. The core refuses an answer without the list.
+	SecretNames []string `json:"secretNames"`
 }
 
 // DeclaredRepo One repository of the pipeline, by the directory name it is checked out under.
