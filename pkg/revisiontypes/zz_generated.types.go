@@ -71,18 +71,18 @@ type Resource struct {
 	Spec *Spec `json:"spec,omitempty"`
 }
 
-// Revision A tuple of repo commits at a moment in time. The id is derived from the tuple, so the same commits always give the same revision.
+// Revision The state of a whole workspace at a moment in time. The id is derived from the commit of each member, the lock files and the files at the root, so the same content always gives the same revision.
 type Revision struct {
 	// CreatedAt When the revision was resolved.
 	CreatedAt time.Time `json:"createdAt"`
 
-	// Dirty Repos with uncommitted changes, sorted.
+	// Dirty Members and files at the root of the workspace with a content that git does not hold, sorted.
 	Dirty *[]string `json:"dirty,omitempty"`
 
 	// Id Content derived identifier. Suffixed with -dirty when any repo has uncommitted changes, because an uncommitted break must not reuse a passing run.
 	Id string `json:"id"`
 
-	// Repos Repo name to commit SHA. Empty when the pipeline declares no repos.
+	// Repos Name of each member of the workspace to its commit SHA, also of a member that the pipeline does not release.
 	Repos *map[string]string `json:"repos,omitempty"`
 }
 

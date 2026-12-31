@@ -36,8 +36,9 @@ components:
     Revision:
       type: object
       description: >-
-        A tuple of repo commits at a moment in time. The id is derived from the
-        tuple, so the same commits always give the same revision.
+        The state of a whole workspace at a moment in time. The id is derived
+        from the commit of each member, the lock files and the files at the
+        root, so the same content always gives the same revision.
       required: [id, createdAt]
       properties:
         id:
@@ -55,12 +56,16 @@ components:
           type: object
           additionalProperties:
             type: string
-          description: Repo name to commit SHA. Empty when the pipeline declares no repos.
+          description: >-
+            Name of each member of the workspace to its commit SHA, also of a
+            member that the pipeline does not release.
         dirty:
           type: array
           items:
             type: string
-          description: Repos with uncommitted changes, sorted.
+          description: >-
+            Members and files at the root of the workspace with a content that
+            git does not hold, sorted.
 
     StateGetInput:
       type: object

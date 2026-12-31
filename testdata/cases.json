@@ -573,17 +573,12 @@
       ]
     },
     {
-      "case": "a-caller-defined-kind-round-trips",
-      "why": "the store carries record families it never learns the meaning of: spec.kinds names them, and a dependency-lock record - a whole lockfile as one string payload, beside the hash that verifies it - is the live case. A payload is a string; a byte array marshals to base64 and the generated MCP schema refuses it, and a lockfile is exactly the payload big enough to tempt someone.",
+      "case": "the-lock-files-of-a-revision-need-no-declared-kind",
+      "why": "a revision names its lock files, so each state engine stores them without an entry under spec.kinds. The payload is one string that holds the whole lock file beside its digest. A byte array would become base64, and the generated MCP schema refuses it.",
       "ops": [
         {
           "tool": "put",
           "in": {
-            "spec": {
-              "kinds": [
-                "dependency-lock"
-              ]
-            },
             "kind": "dependency-lock",
             "key": "rev123/repo-a/go.sum",
             "payload": "{\"revision\":\"rev123\",\"path\":\"repo-a/go.sum\",\"sha256\":\"aa\",\"lockfile\":\"example.com/mod v1.2.3 h1:x\\n\"}"
@@ -592,11 +587,6 @@
         {
           "tool": "get",
           "in": {
-            "spec": {
-              "kinds": [
-                "dependency-lock"
-              ]
-            },
             "kind": "dependency-lock",
             "key": "rev123/repo-a/go.sum"
           },
@@ -604,12 +594,47 @@
             "found": true,
             "payload": "{\"revision\":\"rev123\",\"path\":\"repo-a/go.sum\",\"sha256\":\"aa\",\"lockfile\":\"example.com/mod v1.2.3 h1:x\\n\"}"
           }
+        }
+      ]
+    },
+    {
+      "case": "a-caller-defined-kind-round-trips",
+      "why": "the store carries records whose meaning it never learns: spec.kinds names their kind, and a kind that no caller names is refused.",
+      "ops": [
+        {
+          "tool": "put",
+          "in": {
+            "spec": {
+              "kinds": [
+                "audit-note"
+              ]
+            },
+            "kind": "audit-note",
+            "key": "rev123/repo-a",
+            "payload": "{\"note\":\"a person looked at this revision\"}"
+          }
         },
         {
           "tool": "get",
           "in": {
-            "kind": "dependency-lock",
-            "key": "rev123/repo-a/go.sum"
+            "spec": {
+              "kinds": [
+                "audit-note"
+              ]
+            },
+            "kind": "audit-note",
+            "key": "rev123/repo-a"
+          },
+          "want": {
+            "found": true,
+            "payload": "{\"note\":\"a person looked at this revision\"}"
+          }
+        },
+        {
+          "tool": "get",
+          "in": {
+            "kind": "audit-note",
+            "key": "rev123/repo-a"
           },
           "wantError": "kind"
         }
