@@ -230,6 +230,18 @@ components:
             files between jobs and can then carry only these. Absent means
             none. The core names every substage of every earlier stage when
             the pipeline declares nothing.
+        image:
+          type: string
+          description: >-
+            The repository of the container image that this substage prepares
+            or publishes, without a tag. Absent means that the substage has no
+            image.
+        publicKeys:
+          type: string
+          description: >-
+            The file with the public keys that check the signature of the
+            image, as a path below the root. Absent means that the substage
+            has no image.
 
     DeclareOutput:
       type: object

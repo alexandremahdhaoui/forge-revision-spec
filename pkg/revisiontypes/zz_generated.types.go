@@ -50,10 +50,16 @@ type DeclaredStage struct {
 type DeclaredSubstage struct {
 	// DisplayName What to call this substage where a person reads it. Absent means the caller derives a title from the stage and substage names.
 	DisplayName *string `json:"displayName,omitempty"`
-	Name        string  `json:"name"`
+
+	// Image The repository of the container image that this substage prepares or publishes, without a tag. Absent means that the substage has no image.
+	Image *string `json:"image,omitempty"`
+	Name  string  `json:"name"`
 
 	// Needs Substages of the same stage that must advance before this one runs, for a compute engine that renders one job per substage and has to wire the order between them. Absent means none.
 	Needs *[]string `json:"needs,omitempty"`
+
+	// PublicKeys The file with the public keys that check the signature of the image, as a path below the root. Absent means that the substage has no image.
+	PublicKeys *string `json:"publicKeys,omitempty"`
 
 	// Uses Substages of EARLIER stages, as <stage>/<substage>, whose built artifacts this one reads, for a compute engine that carries files between jobs and can then carry only these. Absent means none. The core names every substage of every earlier stage when the pipeline declares nothing.
 	Uses *[]string `json:"uses,omitempty"`
